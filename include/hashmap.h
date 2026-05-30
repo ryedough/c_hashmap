@@ -13,14 +13,15 @@ typedef struct hmap_el{
 typedef struct hmap{
     size_t len;
     size_t cap;
+    size_t* da_has_value_idx;
     struct hmap_el** elements;
-    void (*free_value)(void*);
 } Hashmap;
 
-Hashmap *hmap_create(size_t cap, void (*free_value)(void*));
+Hashmap *hmap_create(size_t cap);
 
 bool hmap_insert(Hashmap* hmap, char* key, void* value);
-void* hmap_get(Hashmap* hmap, char* key);
-void hmap_free(Hashmap** const hmap);
+HashmapElement* hmap_get(Hashmap* hmap, char* key);
+void hmap_free(Hashmap** const hmap, void (*free_value)(void*));
+HashmapElement** hmap_to_da(Hashmap* hmap);
 
 void hmap_free_value_fn_just_free(void* value);

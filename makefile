@@ -20,7 +20,7 @@ all : $(BUILD_DIR)/$(TARGET_LIB_FILE)
 
 .PHONY: test
 test : $(BUILD_DIR)/$(TEST_DIR)/test
-	./$(BUILD_DIR)/$(TEST_DIR)/test
+	./$(BUILD_DIR)/$(TEST_DIR)/test && valgrind ./$(BUILD_DIR)/$(TEST_DIR)/test > /dev/null
 
 $(BUILD_DIR)/$(TEST_DIR)/test : $(TEST_SRCS)  $(BUILD_DIR)/$(TARGET_LIB_FILE)
 	mkdir -p $(BUILD_DIR)/$(TEST_DIR)
